@@ -341,7 +341,6 @@ dialog[open]{animation:fade .4s var(--ease)}
       <p>Veja a prévia da página inicial de cada projeto ou abra o site completo.</p>
     </div>
     <div class="port" id="grid"></div>
-    <p class="note">Fabi Florminhas é um projeto real. Os demais são exemplos de demonstração.</p>
   </div>
 </section>
 
@@ -432,19 +431,7 @@ const diferenciais = [
 
 const projetos = [
   {id:"fabi",nome:"Fabi Florminhas",cat:"Confeitaria · Forminhas",url:"https://phbd3v.github.io/fabi-florminhas/",live:true,desc:"Site da Fabi Florminhas, forminhas em formato de flor para doces finos de casamentos e eventos. Mostruário com 179 modelos e orçamento direto pelo WhatsApp."},
-  {id:"navalha",nome:"Navalha & Co.",cat:"Barbearia",url:"",desc:"Site para barbearia com agendamento pelo WhatsApp, galeria de cortes e tabela de serviços.",
-   s:{mb:"#1c1714",mi:"#f3e9dc",ma:"#d9a441",mc:"#1c1714",mh:"'DM Serif Display',serif"},
-   t:"Corte clássico, atitude moderna.",p:"Agende seu horário em segundos e chegue na hora certa.",cta:"Agendar horário",links:["Serviços","Equipe","Contato"],art:"barber"},
-  {id:"sorriso",nome:"Clínica Sorriso Leve",cat:"Odontologia",url:"",desc:"Site institucional para clínica odontológica, com tratamentos, equipe e marcação de consulta.",
-   s:{mb:"#eef8f6",mi:"#0f3b36",ma:"#14a38b",mc:"#fff",mh:"Inter,sans-serif",mr:".6em"},
-   t:"Seu sorriso em boas mãos.",p:"Tratamentos completos com atendimento humano e sem pressa.",cta:"Marcar avaliação",links:["Tratamentos","Clínica","Agendar"],art:"clinic"},
-  {id:"grao",nome:"Grão Torrado",cat:"Cafeteria",url:"",desc:"Landing page de cafeteria com cardápio, horário de funcionamento e pedidos para retirada.",
-   s:{mb:"#f6eadb",mi:"#3b2414",ma:"#3b2414",mc:"#f6eadb",mh:"'DM Serif Display',serif"},
-   t:"Café de verdade, torrado aqui.",p:"Grãos especiais, pão de queijo quentinho e um cantinho para ficar.",cta:"Ver cardápio",links:["Cardápio","Sobre","Pedidos"],art:"cafe"},
-  {id:"movimento",nome:"Studio Movimento",cat:"Fitness",url:"",desc:"Site para estúdio de pilates e funcional, com grade de aulas e aula experimental gratuita.",
-   s:{mb:"#ff4d2e",mi:"#1a0b07",ma:"#1a0b07",mc:"#fff",mh:"'Archivo Black',sans-serif"},
-   t:"Mexa-se do seu jeito.",p:"Pilates, funcional e alongamento em turmas pequenas.",cta:"Aula grátis",links:["Aulas","Planos","Unidade"],art:"fit"},
-  {id:"vaga1",nome:"Seu projeto aqui",cat:"Em breve",url:"",soon:true,desc:"Espaço reservado para o próximo site. Pode ser o seu."}
+  ...[1,2,3,4,5].map(n => ({id:"vaga"+n,nome:"Seu projeto aqui",cat:"Em breve",url:"",soon:true,desc:"Espaço reservado para o próximo site. Pode ser o seu."}))
 ];
 /* =========================== */
 
@@ -482,7 +469,7 @@ const mock = p => {
     <div class="hh"><div><h4>${esc(p.t)}</h4><p>${esc(p.p)}</p><span class="go">${esc(p.cta)}</span></div><div class="art">${arts[p.art]}</div></div>
   </div></div>`;
 };
-const slug = p => p.label ? p.label : p.url ? p.url.replace(/^https?:\/\//,"") : p.id + ".com.br";
+const slug = p => p.soon ? "seusite.com.br" : p.url ? p.url.replace(/^https?:\/\//,"") : p.id + ".com.br";
 const visit = p => p.url ? `<a class="btn ghost sm" href="${esc(p.url)}" target="_blank" rel="noopener">Visitar</a>` : `<span class="btn ghost sm" aria-disabled="true">${p.soon ? "Em breve" : "Link em breve"}</span>`;
 $("grid").innerHTML = projetos.map((p,i) => `
   <article class="card proj rv">
